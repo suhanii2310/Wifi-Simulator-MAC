@@ -24,13 +24,13 @@ Even with carrier sensing, two devices might "listen," hear silence, and start t
 
 ### **The Simple Explanation**
 
-"Think of it like a polite conversation. Before a device talks, it 'listens' to see if anyone else is speaking. If two devices start talking at the exact same time, a collision happens. To fix this, my code triggers Binary Exponential Backoff—it basically tells both devices to stop, wait for a random amount of time, and try again. If they collide again, the wait time doubles. This 'spacing out' is what keeps the network from crashing."
+Think of it like a polite conversation. Before a device talks, it 'listens' to see if anyone else is speaking. If two devices start talking at the exact same time, a collision happens. To fix this, my code triggers Binary Exponential Backoff—it basically tells both devices to stop, wait for a random amount of time, and try again. If they collide again, the wait time doubles. This 'spacing out' is what keeps the network from crashing.
 
 ---
 
 ## **The Hardware Detail: Why Circular Buffers?**
 
-In many software projects, developers use dynamic lists that grow forever. However, on **resource-constrained hardware** (like AR/VR headsets), you cannot have unpredictable memory usage.
+In many software projects, developers use dynamic lists that grow forever. However, on **resource-constrained hardware**, you cannot have unpredictable memory usage.
 
 - **Fixed-Size Design:** I utilized **fixed-size circular buffers** for packet queuing to ensure **deterministic memory usage**.
 - **Predictable Performance:** This ensures the memory footprint is constant ($O(1)$ time complexity), preventing "memory spikes" that could crash an embedded system during high traffic.
@@ -49,11 +49,10 @@ I architected a Python-based pipeline to stress-test the C++ engine. By simulati
 
 ## **How to Run**
 
-1.  **Build the Engine:** ```bash
+1.  **Build the Engine:**
+
+    ```bash
     make
-
-    ```
-
     ```
 
 2.  **Run Simulation Experiments:**
