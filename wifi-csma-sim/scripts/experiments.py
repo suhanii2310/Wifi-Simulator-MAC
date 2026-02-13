@@ -14,9 +14,7 @@ def main():
     stations_list = [5, 10, 15, 20, 30, 40]
     rate_list = [20, 40, 60, 80]
 
-    # Ensure the 'data' directory exists
-    os.makedirs("../data", exist_ok=True)
-    output_path = os.path.join("..", "data", "results.csv")
+    output_path = os.path.join("data", "results.csv")
 
     with open(output_path, "w", newline="") as f:
         writer = csv.writer(f)
