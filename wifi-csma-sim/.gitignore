@@ -1,0 +1,13 @@
+# Compiled Executables
+wifi_sim
+
+# Object files
+*.o
+obj/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local Data (optional, if you want users to generate their own)
+data/results.csv
